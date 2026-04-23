@@ -1,24 +1,33 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <fcntl.h>
+
+static int dump_file(const char *path) {
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) {
+        printf("  open(%s) failed: %d\n", path, fd);
+        return 1;
+    }
+    printf("  --- %s ---\n", path);
+    char buf[256];
+    ssize_t n;
+    while ((n = read(fd, buf, sizeof(buf))) > 0) {
+        write(1, buf, n);
+    }
+    close(fd);
+    return 0;
+}
 
 int main(void) {
     printf("Hello from libc!\n");
-    printf("printf test: %s, %d + %d = %d, hex %x, ptr %p\n",
-           "SimpleOS", 2, 3, 2 + 3, 0xcafe, (void *) main);
+    printf("Faz 9: reading files out of initrd via the VFS\n\n");
 
-    char *buf = malloc(128);
-    if (!buf) {
-        printf("malloc failed\n");
-        return 1;
-    }
-
-    snprintf(buf, 128, "malloc returned %p (%zu bytes)\n", buf, (size_t) 128);
-    printf("%s", buf);
-
-    strcpy(buf, "round-trip through buf and free\n");
-    printf("%s", buf);
-    free(buf);
+    dump_file("/etc/version");
+    dump_file("/etc/greeting.txt");
+    dump_file("/readme.txt");
+    dump_file("/nonexistent");   /* exercises the error path */
 
     return 0;
 }

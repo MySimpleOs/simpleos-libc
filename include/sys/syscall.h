@@ -5,11 +5,12 @@
 /* Keep these numbers aligned with the kernel dispatcher
  * (simpleos-kernel: src/arch/x86_64/syscall.c). */
 enum {
-    SYS_READ  = 0,
-    SYS_WRITE = 1,
-    SYS_OPEN  = 2,
-    SYS_CLOSE = 3,
-    SYS_EXIT  = 60,
+    SYS_READ    = 0,
+    SYS_WRITE   = 1,
+    SYS_OPEN    = 2,
+    SYS_CLOSE   = 3,
+    SYS_EXIT    = 60,
+    SYS_READDIR = 89,
 };
 
 /* Raw syscall helper. Registers are set per the Linux-style x86_64 SYSCALL

@@ -40,6 +40,10 @@ HELLO_O   := $(BUILD_DIR)/examples/hello.o
 HELLO_ELF := $(BUILD_DIR)/examples/hello.elf
 HELLO_BIN := $(BUILD_DIR)/hello.bin
 
+INIT_O    := $(BUILD_DIR)/examples/init.o
+INIT_ELF  := $(BUILD_DIR)/examples/init.elf
+INIT_BIN  := $(BUILD_DIR)/init.bin
+
 LDSCRIPT := $(CURDIR)/userland.ld
 
 .PHONY: all clean libc examples
@@ -63,7 +67,7 @@ $(LIBC_A): $(AR_OBJS)
 	@mkdir -p $(dir $@)
 	$(AR) rcs $@ $^
 
-examples: $(HELLO_BIN)
+examples: $(HELLO_BIN) $(INIT_BIN)
 
 $(HELLO_O): $(EXAMPLES)/hello.c
 	@mkdir -p $(dir $@)
@@ -75,6 +79,18 @@ $(HELLO_ELF): $(HELLO_O) $(CRT0_O) $(LIBC_A) $(LDSCRIPT)
 	      $(CRT0_O) $(HELLO_O) $(LIBC_A)
 
 $(HELLO_BIN): $(HELLO_ELF)
+	$(OBJCOPY) -O binary $< $@
+
+$(INIT_O): $(EXAMPLES)/init.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(INIT_ELF): $(INIT_O) $(CRT0_O) $(LIBC_A) $(LDSCRIPT)
+	@mkdir -p $(dir $@)
+	$(LD) -nostdlib -static -T $(LDSCRIPT) -o $@ \
+	      $(CRT0_O) $(INIT_O) $(LIBC_A)
+
+$(INIT_BIN): $(INIT_ELF)
 	$(OBJCOPY) -O binary $< $@
 
 clean:

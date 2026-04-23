@@ -1,0 +1,15 @@
+#pragma once
+
+#include <stdint.h>
+
+/* Keep these numbers aligned with the kernel dispatcher
+ * (simpleos-kernel: src/arch/x86_64/syscall.c). */
+enum {
+    SYS_READ  = 0,
+    SYS_WRITE = 1,
+    SYS_EXIT  = 60,
+};
+
+/* Raw syscall helper. Registers are set per the Linux-style x86_64 SYSCALL
+ * ABI: rax=number, rdi/rsi/rdx/r10/r8/r9 = args 1..6. Return value in rax. */
+long syscall(long number, long a1, long a2, long a3, long a4, long a5, long a6);

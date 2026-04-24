@@ -11,6 +11,11 @@ enum {
     SYS_CLOSE   = 3,
     SYS_EXIT    = 60,
     SYS_READDIR = 89,
+    /* DSP1 display server — kernel arch/x86_64/syscall.c must match. */
+    SYS_DSP_SURFACE_SUBMIT       = 502,
+    SYS_DSP_SURFACE_WITHDRAW     = 503,
+    SYS_DSP_SURFACE_PLACE        = 504,
+    SYS_DSP_SURFACE_DAMAGE_FULL  = 505,
 };
 
 /* Raw syscall helper. Registers are set per the Linux-style x86_64 SYSCALL
